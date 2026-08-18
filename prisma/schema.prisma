@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id          String     @id @default(cuid())
+  name        String
+  phone       String
+  treatment   String     @default("Orthodontics")
+  notes       String?
+  nextCallDate DateTime?
+  callSubject String?
+  callStatus  String     @default("PENDING")
+  treatmentStartedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([nextCallDate, callStatus])
+  @@map("patients")
+}
